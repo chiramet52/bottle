@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบแอดมิน</title>
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        /* CSS ภายในเพื่อปรับเฉพาะหน้านี้ */
+        body {
+            display: flex;
+            background: linear-gradient(135deg, #10852d 0%, #4d9156 50%, #01530f 100%);
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px; /* จำกัดความกว้างของหน้าจอเข้าสู่ระบบ */
+            text-align: center;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .login-card {
+            padding: 2.5rem;
+        }
+
+        .login-card h2 {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        /* ปรับปุ่มให้เด่นขึ้นสำหรับหน้า Login */
+        .btn-login {
+            width: 100%;
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(18, 145, 7, 0.15));
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.2));
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="glass-card login-card">
+            <h2>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px;">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                    <polyline points="10 17 15 12 10 7"></polyline>
+                    <line x1="15" y1="12" x2="3" y2="12"></line>
+                </svg>
+                เข้าสู่ระบบแอดมิน
+            </h2>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">ชื่อผู้ใช้ (Username)</label>
+                    <input type="text" id="username" placeholder="ระบุชื่อผู้ใช้" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">รหัสผ่าน (Password)</label>
+                    <input type="password" id="password" placeholder="ระบุรหัสผ่าน" required>
+                </div>
+                
+                <button type="submit" class="btn-submit btn-login">
+                    <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 0.5rem;">
+                        <path d="M10 17l5-5-5-5"></path>
+                    </svg>
+                    เข้าสู่ระบบ
+                </button>
+            </form>
+            <p id="message" style="color: red; margin-top: 1rem;"></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const messageElement = document.getElementById('message');
+
+            // **กำหนด Username และ Password ที่ถูกต้องที่นี่**
+            const correctUsername = 'admin';
+            const correctPassword = 'password123'; 
+
+            if (username === correctUsername && password === correctPassword) {
+                // หากถูกต้อง: ให้เปลี่ยนไปที่หน้าแดชบอร์ด
+                alert('เข้าสู่ระบบสำเร็จ');
+                window.location.href = 'index.html'; 
+            } else {
+                // หากไม่ถูกต้อง: แสดงข้อความเตือน
+                messageElement.style.color = '#f87171'; /* Red */
+                messageElement.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง โปรดลองอีกครั้ง';
+            }
+        });
+    </script>
+</body>
+</html>
